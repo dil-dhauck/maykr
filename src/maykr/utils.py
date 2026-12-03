@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta
 import random
 from typing import Dict, Optional
 
@@ -10,12 +11,20 @@ class Utils():
     def __init__(self):
         self.fake = Faker()
         self.config = Config()
+        self._last_number = datetime.min
 
     def pick_random(self, items: list) -> str:
         return random.choice(items)
 
     def pick_header(self, items: list) -> str:
         return random.choice(items)
+
+    def number(self) -> str:
+        now = datetime.now()
+        if now <= self._last_number:
+            now = self._last_number + timedelta(microseconds=1)
+        self._last_number = now
+        return now.strftime("%M%S%f")
 
     def random_bool(self, is_mandatory: Optional[bool] = False) -> str:
         if is_mandatory:
