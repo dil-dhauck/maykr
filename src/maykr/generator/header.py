@@ -35,7 +35,7 @@ class Header:
             # other stuff
             "udf_text": (self.utils.pick_header(synonyms.UDF_TEXT_HEADERS)),
             "security_group": (self.utils.pick_header(synonyms.SECURITY_GROUP_HEADERS)),
-            "additional_info": (self.utils.pick_header(synonyms.ADDITIONAL_INFO_HEADERS)),
+            # "additional_info": (self.utils.pick_header(synonyms.ADDITIONAL_INFO_HEADERS)),
             "user_group": (self.utils.pick_header(synonyms.USER_GROUP_HEADERS)),
            }
 
@@ -52,7 +52,7 @@ class Header:
             "latitude": (self.utils.pick_header(synonyms.LATITUDE_HEADERS)),
             "longitude": (self.utils.pick_header(synonyms.LONGITUDE_HEADERS)),
             "is_global": (self.utils.pick_header(synonyms.ADDRESS_IS_GLOBAL)),
-            "additional_info": (self.utils.pick_header(synonyms.ADDITIONAL_INFO_HEADERS)),
+            # "additional_info": (self.utils.pick_header(synonyms.ADDITIONAL_INFO_HEADERS)),
             "address_type": (self.utils.pick_header(synonyms.ADDRESS_TYPE_HEADERS)),
            }
 
@@ -88,6 +88,7 @@ class Header:
 
     def appointment(self) -> Dict:
         return {
+            "company_id": (self.utils.pick_header(synonyms.COMPANY_ID_HEADERS)),
             "appointment_date": (self.utils.pick_header(synonyms.APPOINTMENT_DATE_HEADERS)),
             "board_meeting_date": (self.utils.pick_header(synonyms.BOARD_MEETING_DATE_HEADERS)),
             "consent_to_act": (self.utils.pick_header(synonyms.CONSENT_TO_ACT_HEADERS)),
@@ -100,7 +101,7 @@ class Header:
             "appointment_group_id": (self.utils.pick_header(synonyms.APPOINTMENT_GROUP_ID_HEADERS)),
             "appointment_level": (self.utils.pick_header(synonyms.APPOINTMENT_LEVEL_HEADERS)),
             "appointment_status_id": (self.utils.pick_header(synonyms.APPOINTMENT_STATUS_ID_HEADERS)),
-            "appointment_reminder_date": (self.utils.pick_header(synonyms.APPOINTMENT_REMINDER_DATE_HEADERS)),
+            "appointment_reminder_date": (self.utils.pick_header(synonyms.REMINDER_DATE_HEADERS)),
             # "alternate_to_entity_id": (self.utils.pick_header(synonyms.ALTERNATE_TO_ENTITY_ID_HEADERS)), #Next iteration
             # tracking status
             "tracking_status_id": (self.utils.pick_header(synonyms.TRACKING_STATUS_ID_HEADERS)),
@@ -114,5 +115,20 @@ class Header:
             "workflow_due_date": (self.utils.pick_header(synonyms.DUE_DATE_HEADERS_HEADERS)),
             }
 
-
-
+    def corporate_relationship(self) -> Dict:
+        return {
+            "from_entity_id": (self.utils.pick_header(synonyms.FROM_ENTITY_ID_HEADERS)),
+            "child_entity_id": (self.utils.pick_header(synonyms.CHILD_ENTITY_ID_HEADERS)),
+            "corporate_relationship_type_id": (self.utils.pick_header(synonyms.CORPORATE_RELATIONSHIP_ID_HEADERS)),
+            "corporate_structure_id": (self.utils.pick_header(synonyms.CORPORATE_STRUCTURE_ID)),
+            "control": (self.utils.pick_header(synonyms.CONTROL_HEADERS)),
+            "control_by": (self.utils.pick_header(synonyms.CONTROL_BY_HEADERS)),
+            "priority": (self.utils.pick_header(synonyms.PRIORITY_HEADERS)),
+            "description": (self.utils.pick_header(synonyms.DESCRIPTION_HEADERS)),
+            "from_date": (self.utils.pick_header(synonyms.FROM_DATE_HEADERS)),
+            "to_date": (self.utils.pick_header(synonyms.TO_DATE_HEADERS)),
+            "tracking_status_id": (self.utils.pick_header(synonyms.TRACKING_STATUS_ID_HEADERS)),
+            "tracking_assigned_to_id": (self.utils.pick_header(synonyms.ASSIGNED_TO_HEADERS)),
+            "tracking_reminder_date": (self.utils.pick_header(synonyms.REMINDER_DATE_HEADERS)),
+            "tracking_notes": (self.utils.pick_header(synonyms.TRACKING_NOTES_HEADERS)),
+                }

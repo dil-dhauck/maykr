@@ -346,3 +346,50 @@ TRACKING_STATUSES = [
 USER_NAMES = [
     "David Hauck",
 ]
+
+#corpo relationships
+CORPORATE_RELATIONSHIP_TYPES = [
+    "Holding Company",
+    "Associated Holding Company",
+    "Shareholder",
+    "Limited Partner",
+    "General Partner",
+    "Designated Member",
+    "Member",
+    "Company",
+    "Committee",
+    "LLC Member",
+    "Corporate Partner/Member",
+    "H2C",
+    "AH2AS",
+    "S2C",
+    "LP2LPS",
+    "GP2LPS",
+    "DM2LLP",
+    "M2LLP",
+    "C2COMM",
+]
+
+CORPORATE_STRUCTURES = [
+    "SYSLGLVOTSTR",
+    "SYSLGLCAPSTR",
+    "SYSPROINTS",
+    "SYSVOTINTS",
+    "SYSGOVSTR",
+    "SYSCONTROL",
+    "SYSPARTNERSP",
+    "SYSBENEFCRS",
+    "SYSFUNDSTR"
+]
+
+CONTROL_BY = [
+    "Shares",
+    "Board",
+    "Other"
+]
+
+PRIORITY = [
+    "High",
+    "Medium",
+    "Low"
+]

@@ -1,5 +1,6 @@
 #Synonyms for headers
 
+
 COMPANY_ID_HEADERS = [
     "Entity Code",
     "Entity ID",
@@ -531,7 +532,7 @@ APPOINTMENT_STATUS_ID_HEADERS = [
     "Director Status"
 ]
 
-APPOINTMENT_REMINDER_DATE_HEADERS = [
+REMINDER_DATE_HEADERS = [
     "Reminder Date"
 ]
 
@@ -709,3 +710,82 @@ CONNECT_ENTITIES_TO_ENTITY_SECURITY_GROUP_HEADERS = [
     "Access Group",
     "Confidentiality Group"
 ]
+
+#corporate relationships
+FROM_ENTITY_ID_HEADERS = [
+    "Parent Code",
+    "Parent Entity",
+    "Parent",
+    "Holding Company Code",
+    "Shareholder",
+    "Owned by",
+    "Investor Code",
+]
+
+CHILD_ENTITY_ID_HEADERS = [
+    "Child Code",
+    "Subsidiary Code",
+    "Subsidiary",
+    "Target Code",
+    "Investee Code",
+    "Company",
+]
+
+CORPORATE_RELATIONSHIP_ID_HEADERS = [
+    "Relationship Type",
+    "Link Type",
+    "Ownership Type",
+    "Relationship Code",
+]
+
+CORPORATE_STRUCTURE_ID = [
+    "Corporate Structure",
+    "Structure Code",
+    "Group Structure",
+]
+
+CONTROL_HEADERS = [
+    "Control %",
+    "Ownership %",
+    "Holding %",
+    "Equity %",
+    "% held",
+    "Percentage",
+]
+
+CONTROL_BY_HEADERS = [
+    "Control By",
+    "Control Type",
+    "Basis of Control",
+]
+
+PRIORITY_HEADERS = [
+    "Priority",
+    "Ranking",
+    "Parent Priority",
+    "Order",
+]
+
+DESCRIPTION_HEADERS = [
+    "Description",
+    "Notes",
+    "Relationship Description",
+    "Interest",
+]
+
+FROM_DATE_HEADERS = [
+    "From Date",
+    "Effective From",
+    "Start Date",
+    "Acquisition Date",
+]
+
+TO_DATE_HEADERS = [
+    "To Date",
+    "Effective To",
+    "End Date",
+    "Termination Date",
+    "Disposal Date",
+]
+
+

@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 import random
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 
 from faker import Faker
 
@@ -50,8 +50,26 @@ class Utils():
             for col, field in columns.items():
                 ws[f"{col}{row}"] = record[field]
 
-    # def fill_sheet(self, data: Dict, workbook, quantity: int) -> None:
-    #     for column, (header, value) in data.items():
-    #         workbook[f"{column}1"] = header
-    #         for row in range(2, quantity + 2):
-    #             workbook[f"{column}{row}"] = value()
+    def get_or_create_sheet(self, workbook, sheet_name: str):
+        if sheet_name not in workbook.sheetnames:
+            workbook.create_sheet(sheet_name)
+        return workbook[sheet_name]
+
+    def save(self, data: Dict, name: str, sheet: str, columns: Dict[str, str], headers: Dict[str, str], records: List[Dict]) -> None:
+        """Keep an entity's records in data so they can be written and reused by later entities."""
+        sheet_headers = {}
+        for column, field in columns.items():
+            sheet_headers[column] = headers[field]
+
+        data[name] = {
+            "sheet": sheet,
+            "columns": columns,
+            "headers": sheet_headers,
+            "records": records,
+        }
+
+    def get_records(self, data: Dict, name: str) -> List[Dict]:
+        """Get the records of an entity that was already created."""
+        if name not in data:
+            raise ValueError(f"'{name}' was not created yet, check the order in create_all_data()")
+        return data[name]["records"]

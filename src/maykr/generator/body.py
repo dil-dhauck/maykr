@@ -96,9 +96,9 @@ class Body:
             "individual_postcode": self.fake.postcode(), #mandatory
             }
 
-    def appointments(self, individual: Dict, company: Optional[Dict] = None) -> Dict:
+    def appointment(self, individual: Dict, company: Dict) -> Dict:
         return {
-            #the company id should be read from the company data next to this, because this is on the same sheet as the company, if its needed it still can be put as company["company_id"]
+            "company_id": company["company_id"], #mandatory, links the appointment to its company
             "appointment_date": str(self.fake.date_between(start_date=individual["date_of_birth"] + timedelta(days=18 * 365), end_date=date.today())), #mandatory
             "board_meeting_date": self.utils.random_date(is_mandatory=True), #mandatory
             "consent_to_act": self.utils.random_bool(),
@@ -112,15 +112,27 @@ class Body:
             "appointment_level": self.utils.pick_random(["1", "2", " "]),
             "appointment_status_id": self.utils.pick_random([self.utils.pick_random(self.variables.APPOINTMENT_STATUSES), " "]),
             "appointment_reminder_date": self.utils.random_date(),
-            # "alternate_to_entity_id": #Next itaration
-            # Tracking Status
             "tracking_status_id": self.utils.pick_random(self.variables.TRACKING_STATUSES), #mandatory
             "tracking_assigned_to_id": self.utils.pick_random([self.utils.pick_random(self.variables.USER_NAMES), " "]),
             "tracking_reminder_date": self.utils.random_date(),
             "tracking_notes": self.utils.pick_random([self.fake.text(max_nb_chars=50), " "]),
-            # Workflow Status NEXT ITERATION
-            # "workflow_code": 
-            # "workflow_stage": 
-            # "workflow_assigned_to_id": 
-            # "workflow_due_date": 
         }
+
+    def corporate_relationship(self, parent_company: Dict, child_company: Dict) -> Dict:
+        return {
+            "from_entity_id": parent_company["company_id"], #mandatory
+            "child_entity_id": child_company["company_id"], #mandatory
+            "corporate_relationship_type_id": self.utils.pick_random(self.variables.CORPORATE_RELATIONSHIP_TYPES), #mandatory
+            "corporate_structure_id": self.utils.pick_random(self.variables.CORPORATE_STRUCTURES), #mandatory
+            "control": self.utils.pick_random([self.fake.pyfloat(min_value=1, max_value=100, right_digits=2), " "]),
+            "control_by": self.utils.pick_random([self.utils.pick_random(self.variables.CONTROL_BY), " "]),
+            "priority": self.utils.pick_random([self.utils.pick_random(self.variables.PRIORITY), " "]),
+            "description": self.utils.pick_random([self.fake.text(max_nb_chars=50), " "]),
+            "from_date": self.utils.pick_random([self.fake.date_between(start_date="-5y", end_date="today"), " "]), #this is mandatory when it is actioned, otherwise its not
+            "to_date": self.utils.pick_random([self.fake.date_between(start_date="+1y", end_date="+10y"), " "]),
+            "tracking_status_id": self.utils.pick_random(self.variables.TRACKING_STATUSES), #mandatory
+            "tracking_assigned_to_id": self.utils.pick_random([self.utils.pick_random(self.variables.USER_NAMES), " "]),
+            "tracking_reminder_date": self.utils.random_date(),
+            "tracking_notes": self.utils.pick_random([self.fake.text(max_nb_chars=50), " "]),
+        }
+
