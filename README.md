@@ -49,10 +49,26 @@ Example configuration:
 
 Generate test files:
 
-for deqa21:
+for deqa21 (every sheet):
 ```bash
-maykr create deqa21
+maykr create deqa021
 ```
+
+Only the sheets you want, with one or more `--<entity>` flags:
+```bash
+maykr create deqa021 --company
+maykr create deqa021 --individual --address
+maykr create deqa021 --appointment
+```
+
+Available flags: `--company`, `--address`, `--individual`, `--appointment`, `--corporate-relationship`.
+
+Some entities need others to exist. These are added automatically, with only their mandatory columns:
+
+- `--appointment` also makes Company Data and Individuals
+- `--corporate-relationship` also makes Company Data
+
+If you also pass the flag of the dependency (e.g. `--appointment --company`), that sheet gets all its columns.
 
 This command creates the files in:
 

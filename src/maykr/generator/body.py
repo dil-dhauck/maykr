@@ -1,11 +1,11 @@
 from datetime import date, timedelta
 import datetime
 from types import ModuleType
-from typing import Dict, List, Optional
 
 from faker import Faker
 
 from maykr.environments import variables_deqa21
+from maykr.generator.record_types import Address, Appointment, Company, CorporateRelationship, Individual
 from maykr.utils import Utils
 
 
@@ -16,7 +16,7 @@ class Body:
         self.utils = Utils()
         self.variables = environment
 
-    def company(self) -> Dict:
+    def company(self) -> Company:
         return {
             # general company data
             "company_id": self.utils.number(), #mandatory for appointments, not mando for company create
@@ -48,7 +48,7 @@ class Body:
             "user_group": self.utils.pick_random([self.utils.pick_random(self.variables.USER_GROUP_OPTIONS), " "]),
             }
 
-    def address(self) -> Dict:
+    def address(self) -> Address:
         return {
             "address_reference_number": self.utils.pick_random([self.utils.number(), " "]),
             "street_address": self.fake.street_address(), #mandatory
@@ -65,7 +65,7 @@ class Body:
             "address_type": self.utils.pick_random([self.utils.pick_random(self.variables.ADDRESS_TYPES), " "]),
             }
 
-    def individual(self) -> Dict:
+    def individual(self) -> Individual:
         return {
             "first_name": f"test {self.fake.first_name()}", #mandatory
             "last_name": self.fake.last_name(), #mandatory
@@ -96,7 +96,7 @@ class Body:
             "individual_postcode": self.fake.postcode(), #mandatory
             }
 
-    def appointment(self, individual: Dict, company: Dict) -> Dict:
+    def appointment(self, individual: Individual, company: Company) -> Appointment:
         return {
             "company_id": company["company_id"], #mandatory, links the appointment to its company
             "appointment_date": str(self.fake.date_between(start_date=individual["date_of_birth"] + timedelta(days=18 * 365), end_date=date.today())), #mandatory
@@ -118,7 +118,7 @@ class Body:
             "tracking_notes": self.utils.pick_random([self.fake.text(max_nb_chars=50), " "]),
         }
 
-    def corporate_relationship(self, parent_company: Dict, child_company: Dict) -> Dict:
+    def corporate_relationship(self, parent_company: Company, child_company: Company) -> CorporateRelationship:
         return {
             "from_entity_id": parent_company["company_id"], #mandatory
             "child_entity_id": child_company["company_id"], #mandatory
@@ -128,7 +128,7 @@ class Body:
             "control_by": self.utils.pick_random([self.utils.pick_random(self.variables.CONTROL_BY), " "]),
             "priority": self.utils.pick_random([self.utils.pick_random(self.variables.PRIORITY), " "]),
             "description": self.utils.pick_random([self.fake.text(max_nb_chars=50), " "]),
-            "from_date": self.utils.pick_random([self.fake.date_between(start_date="-5y", end_date="today"), " "]), #this is mandatory when it is actioned, otherwise its not
+            "from_date": self.fake.date_between(start_date="-5y", end_date="today"), #mandatory
             "to_date": self.utils.pick_random([self.fake.date_between(start_date="+1y", end_date="+10y"), " "]),
             "tracking_status_id": self.utils.pick_random(self.variables.TRACKING_STATUSES), #mandatory
             "tracking_assigned_to_id": self.utils.pick_random([self.utils.pick_random(self.variables.USER_NAMES), " "]),

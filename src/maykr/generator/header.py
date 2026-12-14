@@ -1,5 +1,5 @@
-from typing import Dict
 from maykr.assets import synonyms
+from maykr.generator.record_types import Headers
 
 from maykr.utils import Utils
 
@@ -9,7 +9,7 @@ class Header:
     def __init__(self) -> None:
         self.utils = Utils()
 
-    def company(self) -> Dict:
+    def company(self) -> Headers:
         return {
             # general company data
             "company_id": (self.utils.pick_header(synonyms.COMPANY_ID_HEADERS)),
@@ -39,7 +39,7 @@ class Header:
             "user_group": (self.utils.pick_header(synonyms.USER_GROUP_HEADERS)),
            }
 
-    def address(self) -> Dict:
+    def address(self) -> Headers:
         return {
             "address_reference_number": (self.utils.pick_header(synonyms.ADDRESS_REFERENCE_NUMBER_HEADERS)),
             "street_address": (self.utils.pick_header(synonyms.STREET_ADDRESS_HEADERS)),
@@ -56,7 +56,7 @@ class Header:
             "address_type": (self.utils.pick_header(synonyms.ADDRESS_TYPE_HEADERS)),
            }
 
-    def individual(self) -> Dict:
+    def individual(self) -> Headers:
         return {
             "first_name": (self.utils.pick_header(synonyms.FORENAME_HEADERS)),
             "last_name": (self.utils.pick_header(synonyms.SURNAME_HEADERS)),
@@ -86,7 +86,7 @@ class Header:
             "individual_postcode": (self.utils.pick_header(synonyms.INDIVIDUAL_POSTCODE_HEADERS)),
            }
 
-    def appointment(self) -> Dict:
+    def appointment(self) -> Headers:
         return {
             "company_id": (self.utils.pick_header(synonyms.COMPANY_ID_HEADERS)),
             "appointment_date": (self.utils.pick_header(synonyms.APPOINTMENT_DATE_HEADERS)),
@@ -115,7 +115,7 @@ class Header:
             "workflow_due_date": (self.utils.pick_header(synonyms.DUE_DATE_HEADERS_HEADERS)),
             }
 
-    def corporate_relationship(self) -> Dict:
+    def corporate_relationship(self) -> Headers:
         return {
             "from_entity_id": (self.utils.pick_header(synonyms.FROM_ENTITY_ID_HEADERS)),
             "child_entity_id": (self.utils.pick_header(synonyms.CHILD_ENTITY_ID_HEADERS)),

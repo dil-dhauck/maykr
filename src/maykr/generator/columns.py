@@ -1,8 +1,8 @@
 """Which field goes into which Excel column, per entity."""
-from typing import Dict
+from maykr.generator.record_types import Columns
 
 
-COMPANY_COLUMNS: Dict[str, str] = {
+COMPANY_COLUMNS: Columns = {
     # general company data
     "A": "company_id",  # mandatory for appointments, not mando for company create
     "B": "company_name",  # mandatory
@@ -25,14 +25,14 @@ COMPANY_COLUMNS: Dict[str, str] = {
     "R": "trading_at_post_town",
     "S": "trading_at_post_code",
     # other stuff
-    "V": "udf_text",
-    "W": "security_group",
-    "X": "user_group",
+    "T": "udf_text",
+    "U": "security_group",
+    "V": "user_group",
 }
 
 # appointments have their own "Appointments" sheet,
 # company_id links each appointment to its company
-APPOINTMENT_COLUMNS: Dict[str, str] = {
+APPOINTMENT_COLUMNS: Columns = {
     "A": "company_id",  # mandatory, links to the company
     "B": "appointment_date",  # mandatory
     "C": "board_meeting_date",
@@ -54,7 +54,7 @@ APPOINTMENT_COLUMNS: Dict[str, str] = {
     "R": "tracking_notes",
 }
 
-ADDRESS_COLUMNS: Dict[str, str] = {
+ADDRESS_COLUMNS: Columns = {
     "A": "address_reference_number",
     "B": "street_address",  # mandatory
     "C": "secondary_address",
@@ -69,7 +69,7 @@ ADDRESS_COLUMNS: Dict[str, str] = {
     "L": "address_type",
 }
 
-INDIVIDUAL_COLUMNS: Dict[str, str] = {
+INDIVIDUAL_COLUMNS: Columns = {
     "A": "first_name",  # mandatory
     "B": "last_name",  # mandatory
     "C": "display_as",  # mandatory
@@ -98,7 +98,7 @@ INDIVIDUAL_COLUMNS: Dict[str, str] = {
     "Y": "individual_postcode",  # mandatory
 }
 
-CORPORATE_RELATIONSHIP_COLUMNS: Dict[str, str] = {
+CORPORATE_RELATIONSHIP_COLUMNS: Columns = {
     "A": "from_entity_id",  # mandatory, parent company_id
     "B": "child_entity_id",  # mandatory, child company_id
     "C": "corporate_relationship_type_id",  # mandatory
@@ -114,4 +114,30 @@ CORPORATE_RELATIONSHIP_COLUMNS: Dict[str, str] = {
     "L": "tracking_assigned_to_id",
     "M": "tracking_reminder_date",
     "N": "tracking_notes",
+}
+
+
+# ----------------------------------------------------------------------
+# mandatory-only column maps
+#
+# used when an entity is only created because another entity needs it,
+# e.g. "maykr create deqa021 --appointment" also makes a Company Data and an
+# Individuals sheet, but with only these columns
+# ----------------------------------------------------------------------
+
+COMPANY_MANDATORY_COLUMNS: Columns = {
+    "A": "company_id",  # links appointments / corporate relationships to the company
+    "B": "company_name",
+    "C": "country_code",
+    "D": "registration_number",
+}
+
+INDIVIDUAL_MANDATORY_COLUMNS: Columns = {
+    "A": "entity_reference",  # links appointments to the individual
+    "B": "first_name",
+    "C": "last_name",
+    "D": "display_as",
+    "E": "individual_address1",
+    "F": "individual_city",
+    "G": "individual_postcode",
 }

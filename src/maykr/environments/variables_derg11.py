@@ -165,3 +165,76 @@ ADDRESS_TYPES = [
     "Registered",
     "Alternate Reporting Company",
     ]
+
+#appointment stuff
+
+POSITIONS = [ #AKA Appointment Type
+      "dhauck appointment type",
+]
+
+APPOINTMENT_GROUPS = [
+    "Executive Director",
+    "Non-Executive Director",
+    "Secretary",
+]
+
+APPOINTMENT_STATUSES = [
+    "To be Rotated/Re-elected",
+    "Last Elected",
+    "Suspension",
+    "Termination of Suspension",
+    "For Review",
+    "Retired",
+    "First Elected",
+    "For Review",
+    "To Retire",
+]
+
+TRACKING_STATUSES = [ #on UI its called: "Data Library Status/Pending Status". bit confusing init? its in System tools -> Data Library
+    "Pending",
+    "Completed",
+    "Cancelled",
+    "Dead",
+    "Awaiting Authorisation",
+    "Authorised",
+    "Awaiting Signature",
+]
+
+USER_NAMES = [
+    "David Hauck",
+]
+
+#corpo relationships
+CORPORATE_RELATIONSHIP_TYPES = [
+    "H2C",
+    "AH2AS",
+    "S2C",
+    "GP2LPS",
+    "DM2LLP",
+    "M2LLP",
+    "C2COMM",
+    "C2SCOMM",
+    "LLCM2LLC",
+    "CPM2CP",
+]
+
+CORPORATE_STRUCTURES = [
+    "SYSLGLVOTSTR",
+    "SYSLGLCAPSTR",
+    "MANAGEMENT",
+    "SYSPROINTS",
+    "SYSVOTINTS",
+    "SYSGOVSTR",
+]
+
+CONTROL_BY = [
+    "Shares",
+    "Board",
+    "Other"
+]
+
+PRIORITY = [
+    "High",
+    "Medium",
+    "Low"
+]

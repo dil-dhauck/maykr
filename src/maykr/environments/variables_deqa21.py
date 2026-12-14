@@ -194,17 +194,6 @@ USER_NAMES = [
 
 #corpo relationships
 CORPORATE_RELATIONSHIP_TYPES = [
-    "Holding Company",
-    "Associated Holding Company",
-    "Shareholder",
-    "Limited Partner",
-    "General Partner",
-    "Designated Member",
-    "Member",
-    "Company",
-    "Committee",
-    "LLC Member",
-    "Corporate Partner/Member",
     "H2C",
     "AH2AS",
     "S2C",

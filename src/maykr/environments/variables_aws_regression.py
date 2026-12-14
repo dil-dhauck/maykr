@@ -83,49 +83,10 @@ COMPANY_TYPES = [
     "Community Interest Public Limited Company",
     "Scottish Limited Partnership (SLP)",
     "Private Fund Limited Partnership",
-    # "General Purpose Committee",
-    # "Audit Committee",
-    # "Remuneration Committee",
-    # "Nomination Committee",
-    # "Group Executive Committee",
-    # "Disclosure Committee",
-    # "Sustainability Committee",
-    # "Chairman's Committee",
-    # "Investment Committee",
-    # "Risk Committee",
-    # "Personnel Committee",
-    # "Arbitration Committee",
-    # "Mediation Committee",
-    # "Oversight Committee",
-    # "Regulatory Committee",
-    # "Integrity Committee",
-    # "Steering Committee",
-    # "Reputation Committee",
-    # "Operational Committee",
-    # "Strategy Committee",
-    # "Compensation Committee",
-    # "Limited Partnership",
-    # "Private Fund Limited Partnership",
-    # "Limited Liability Partnership",
-    # "Scotland Limited Partnership",
 ]
 
 COMPANY_STATUSES = [
     "Sold",
-    # "In Liquidation",
-    # "In Administrative Receivership",
-    # "In Administration",
-    # "Liquidated (solvent)",
-    # "Liquidated (insolvent)",
-    # "Strike Off Requested",
-    # "Struck Off",
-    # "Dissolved",
-    # "De-registered",
-    # "Active",
-    # "Closed",
-    # "Open",
-    # "Pending",
-    # "Merged",
 ]
 
 SUBCOUNTRIES = [
@@ -154,3 +115,102 @@ ADDRESS_TYPES = [
     "Registered",
     "Alternate Reporting Company",
     ]
+
+POSITIONS = [ #AKA Appointment Type
+      "dhauck appointment type",
+]
+
+APPOINTMENT_GROUPS = [
+    "Executive Director",
+    "Non-Executive Director",
+    "Independent Non-Executive Director",
+    "Senior Independent Non-Executive Director",
+    "Secretary",
+]
+
+APPOINTMENT_STATUSES = [
+    "To Retire",
+    "To be Rotated/Re-elected",
+    "First Elected",
+    "Last Elected",
+    "Retired",
+    "Suspension",
+    "Termination of Suspension",
+    "For Review",
+    "For Review",
+]
+
+TRACKING_STATUSES = [
+    "Pending",
+    "Completed",
+    "Cancelled",
+    "Dead",
+    "Awaiting Authorisation",
+    "Authorised",
+    "Awaiting Signature",
+    "Awaiting Filing",
+    "Historical",
+    "Active",
+    "Approved",
+    "Due",
+    "Overdue",
+    "Scheduled",
+    "Postponed",
+    "Active (Internal Action)",
+    "Template",
+    "Awaiting Approval",
+    "Published",
+    "Assigned",
+    "Circulated for Approval",
+    "Accepted",
+    "Rejected",
+    "Withdrawn",
+    "Draft",
+    "Final Draft",
+    "Carried Over",
+    "InComplete",
+    "Awaiting Action",
+    "Suspended",
+]
+
+USER_NAMES = [
+    "David Hauck",
+]
+
+#corpo relationships
+CORPORATE_RELATIONSHIP_TYPES = [
+    "LLC Member",
+    "Corporate Partner/Member",
+    "H2C",
+    "AH2AS",
+    "S2C",
+    "LP2LPS",
+    "GP2LPS",
+    "DM2LLP",
+    "M2LLP",
+    "C2COMM",
+]
+
+CORPORATE_STRUCTURES = [
+    "SYSLGLVOTSTR",
+    "SYSLGLCAPSTR",
+    "SYSPROINTS",
+    "SYSVOTINTS",
+    "SYSGOVSTR",
+    "SYSCONTROL",
+    "SYSPARTNERSP",
+    "SYSBENEFCRS",
+    "SYSFUNDSTR"
+]
+
+CONTROL_BY = [
+    "Shares",
+    "Board",
+    "Other"
+]
+
+PRIORITY = [
+    "High",
+    "Medium",
+    "Low"
+]

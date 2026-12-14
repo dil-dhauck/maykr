@@ -3,7 +3,7 @@ import json
 
 class Config:
 
-    ENTITIES_COUNT: int = 10
+    ENTITIES_COUNT: int = 2
 
     def __init__(self) -> None:
         self.config = self.load_config()

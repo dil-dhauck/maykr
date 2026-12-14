@@ -29,9 +29,32 @@ def main() -> None:
 
 
 @app.command()
-def create(env: Env) -> None:
-    """Generate files for an environment."""
-    MakeFile(VARIABLES[env]).generate_files()
+def create(
+    env: Env,
+    company: bool = typer.Option(False, "--company", help="Company Data sheet"),
+    address: bool = typer.Option(False, "--address", help="New Addresses sheet"),
+    individual: bool = typer.Option(False, "--individual", help="Individuals sheet"),
+    appointment: bool = typer.Option(
+        False, "--appointment", help="Appointments sheet (+ Company Data and Individuals with mandatory columns)"
+    ),
+    corporate_relationship: bool = typer.Option(
+        False, "--corporate-relationship", help="Corporate Relationships sheet (+ Company Data with mandatory columns)"
+    ),
+) -> None:
+    """Generate files for an environment. Without any --<entity> flag every sheet is created."""
+    entities = []
+    if company:
+        entities.append("companies")
+    if address:
+        entities.append("addresses")
+    if individual:
+        entities.append("individuals")
+    if appointment:
+        entities.append("appointments")
+    if corporate_relationship:
+        entities.append("corporate_relationships")
+
+    MakeFile(VARIABLES[env], env.value).generate_files(entities)
 
 
 if __name__ == "__main__":
