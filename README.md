@@ -41,14 +41,14 @@ Generate test files:
 
 for deqa21 (every sheet):
 ```bash
-maykr create deqa021
+maykr deqa021
 ```
 
 Only the sheets you want, with one or more `--<entity>` flags:
 ```bash
-maykr create deqa021 --company
-maykr create deqa021 --individual --address
-maykr create deqa021 --appointment
+maykr deqa021 --company
+maykr deqa021 --individual --address
+maykr deqa021 --appointment
 ```
 
 Available flags: `--company`, `--address`, `--individual`, `--appointment`, `--corporate-relationship`.

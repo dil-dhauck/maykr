@@ -2,14 +2,15 @@
 
 CLI that generates randomized test Excel import files for the Quake team's AI assistant (Data Import QA). Headers are randomized from synonym lists so the AI has to map them; values come from Faker plus per-environment lists.
 
-Run: `maykr create <env> [--company] [--address] [--individual] [--appointment] [--corporate-relationship]` (envs in `main.py` `Env`: derg011, deqa021, awsreg, awsqa). No flag = every sheet.
+Run: `maykr <env> [--company] [--address] [--individual] [--appointment] [--corporate-relationship]` (envs in `main.py` `Env`: derg011, deqa021, awsreg, awsqa). No flag = every sheet.
 Config: only `src/maykr/config.py` (`output_directory`, `number_of_files_to_generate`, `number_of_companies`, `number_of_addresses`, `number_of_individuals`, `number_of_corporate_relationships`). Nothing is read from `~/.config`. Files go to `<output_directory>/maykr/<env>_<random>.xlsx`.
 
 ## How it fits together
 
 ```
-main.py            typer CLI, picks the environment module, turns --<entity> flags
-                   into a list like ["appointments"]
+main.py            typer CLI with a single command (no @app.callback, no second command,
+                   otherwise `maykr <env>` stops working), picks the environment module,
+                   turns --<entity> flags into a list like ["appointments"]
 make_file.py       loops number_of_files, loads assets/template.xlsx, calls Filler, saves
 filler.py          ALL_ENTITIES, DEPENDENCIES
                    fill_all_sheets(entities) -> create_all_data(entities) -> write_all_data()

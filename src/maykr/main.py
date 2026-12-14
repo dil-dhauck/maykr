@@ -23,11 +23,8 @@ VARIABLES = {
 }
 
 
-@app.callback()
-def main() -> None:
-    """Maykr CLI"""
-
-
+# only one command and no @app.callback(), so typer runs it directly:
+#   maykr deqa021 --company
 @app.command()
 def create(
     env: Env,

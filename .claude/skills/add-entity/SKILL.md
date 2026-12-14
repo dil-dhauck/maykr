@@ -7,7 +7,7 @@ description: Add a whole new entity / sheet type to maykr (like appointments or 
 
 Look at `add_corporate_relationships` / `add_appointments` in `filler.py` and copy that shape. The flow is:
 
-`maykr create <env> --<entity>` -> `fill_all_sheets(entities)` -> `create_all_data(entities)` (adds dependencies, builds records into `self.data`) -> `write_all_data()` (write every entity, create missing sheets, remove unused template sheets).
+`maykr <env> --<entity>` -> `fill_all_sheets(entities)` -> `create_all_data(entities)` (adds dependencies, builds records into `self.data`) -> `write_all_data()` (write every entity, create missing sheets, remove unused template sheets).
 
 Before starting, ask the user (if not already clear): the sheet name, the list of fields and which are mandatory, and what the entity links to (company? individual? both?) and how many rows.
 
@@ -38,7 +38,7 @@ Before starting, ask the user (if not already clear): the sheet name, the list o
 
 9. **Can other entities depend on this one?** Then also add `<ENTITY>_MANDATORY_COLUMNS` in `columns.py` (only mandatory fields + the link field, letters from A), give `add_<entities>(self, only_mandatory: bool = False)` the same column switch as `add_companies`, and call it with `only_mandatory="<entities>" not in entities`.
 
-10. **`main.py`** - add a `--<entity>` flag to `create()` (`typer.Option(False, "--<entity>", help="<Sheet name> sheet")`) and `if <entity>: entities.append("<entities>")`. Update the README usage too.
+10. **`main.py`** - add a `--<entity>` flag to `create()` (the only command, run as `maykr <env>`) (`typer.Option(False, "--<entity>", help="<Sheet name> sheet")`) and `if <entity>: entities.append("<entities>")`. Update the README usage too.
 
 11. Sheet: `write_all_data` creates the sheet if it is not in `assets/template.xlsx` and removes unused template sheets, so you don't need to edit the template.
 
