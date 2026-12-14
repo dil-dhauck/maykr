@@ -1,20 +1,22 @@
 from pathlib import Path
-import json
+
 
 class Config:
+    """
+    All maykr settings live here, change the values below.
+    (Nothing is read from ~/.config/maykr anymore.)
+    """
 
-    ENTITIES_COUNT: int = 2
+    ENTITIES_COUNT: int = 2  # default number of rows per sheet
 
     def __init__(self) -> None:
-        self.config = self.load_config()
-        self.number_of_files_to_generate = self.config.get("number_of_files_to_generate", 5)
-        self.number_of_companies = self.config.get("number_of_companies", self.ENTITIES_COUNT)
-        self.number_of_addresses = self.config.get("number_of_addresses", self.ENTITIES_COUNT)
-        self.number_of_individuals = self.config.get("number_of_individuals", self.ENTITIES_COUNT)
-        self.number_of_corporate_relationships = self.config.get("number_of_corporate_relationships", self.ENTITIES_COUNT)
+        # where the files are saved, a "maykr" folder is created inside it
+        self.output_directory: Path = Path("~/Documents/test_files").expanduser()
 
-    #TODO: does not load config
-    def load_config(self) -> dict:
-        config_path = Path.home() / ".config" / "maykr" / "config.json"
-        with config_path.open("r") as f:
-            return json.load(f)
+        self.number_of_files_to_generate: int = 5
+
+        # rows per sheet
+        self.number_of_companies: int = self.ENTITIES_COUNT
+        self.number_of_addresses: int = self.ENTITIES_COUNT
+        self.number_of_individuals: int = self.ENTITIES_COUNT
+        self.number_of_corporate_relationships: int = self.ENTITIES_COUNT

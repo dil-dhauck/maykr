@@ -11,7 +11,7 @@ Run from the project root:
 python .claude/skills/check-maykr/check.py
 ```
 
-The script never touches the real `~/.config/maykr/config.json` or the real output folder. It sets a temporary HOME with its own config and deletes everything afterwards.
+The script never writes to the real output folder from `config.py`. It saves its workbooks into a temp folder and deletes it afterwards.
 
 ## What it checks
 

@@ -22,28 +22,16 @@ cd maykr && pip install -e .
 
 ## Configuration
 
-Create the following configuration file:
+All settings are in `src/maykr/config.py`, edit the values there:
 
-```text
-~/.config/maykr/config.json
+```python
+self.output_directory: Path = Path("~/Documents/test_files").expanduser()
+self.number_of_files_to_generate: int = 5
+self.number_of_companies: int = self.ENTITIES_COUNT  # rows per sheet
+...
 ```
 
-On Windows, this corresponds to:
-
-```text
-%USERPROFILE%\.config\maykr\config.json
-```
-
-Example configuration:
-
-```json
-{
-    "output_directory": "~/Documents/test_files",
-    "number_of_files": 10
-}
-```
-
-`output_directory` is where generated files will be saved.
+`output_directory` is where generated files will be saved. No config file outside the project is needed.
 
 ## Usage
 
@@ -70,16 +58,10 @@ Some entities need others to exist. These are added automatically, with only the
 
 If you also pass the flag of the dependency (e.g. `--appointment --company`), that sheet gets all its columns.
 
-This command creates the files in:
+The files are created in `<output_directory>/maykr/` and named after the environment, e.g.:
 
 ```text
-$output_directory/generated/
-```
-
-For the example configuration above, the files would be generated in:
-
-```text
-~/Documents/test_files/generated/
+~/Documents/test_files/maykr/deqa021_48213977.xlsx
 ```
 
 for more QA info about Data Import, check out our confluence page:

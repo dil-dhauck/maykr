@@ -3,7 +3,7 @@
 CLI that generates randomized test Excel import files for the Quake team's AI assistant (Data Import QA). Headers are randomized from synonym lists so the AI has to map them; values come from Faker plus per-environment lists.
 
 Run: `maykr create <env> [--company] [--address] [--individual] [--appointment] [--corporate-relationship]` (envs in `main.py` `Env`: derg011, deqa021, awsreg, awsqa). No flag = every sheet.
-Config: `~/.config/maykr/config.json` (`output_directory` required; optional `number_of_files_to_generate`, `number_of_companies`, `number_of_addresses`, `number_of_individuals`, `number_of_corporate_relationships`). Files go to `<output_directory>/maykr/`.
+Config: only `src/maykr/config.py` (`output_directory`, `number_of_files_to_generate`, `number_of_companies`, `number_of_addresses`, `number_of_individuals`, `number_of_corporate_relationships`). Nothing is read from `~/.config`. Files go to `<output_directory>/maykr/<env>_<random>.xlsx`.
 
 ## How it fits together
 

@@ -1,4 +1,3 @@
-from pathlib import Path
 from types import ModuleType
 from typing import List, Optional
 
@@ -22,9 +21,7 @@ class MakeFile:
 
     def generate_files(self, entities: Optional[List[str]] = None) -> None:
         """entities: which sheets to make, e.g. ["companies"]. Nothing given -> every sheet."""
-        config = self.config.load_config()
-
-        output_directory = Path(config["output_directory"]).expanduser() / "maykr"
+        output_directory = self.config.output_directory / "maykr"
         output_directory.mkdir(parents=True, exist_ok=True)
 
         for _ in range(self.config.number_of_files_to_generate):

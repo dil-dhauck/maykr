@@ -10,11 +10,9 @@ What it does:
 3. for every environment: build all data, check every column field is in the records,
    write one workbook into a temp folder and print a short summary per sheet
 
-It uses a temporary HOME with its own config.json, so your real
-~/.config/maykr/config.json and output folder are never touched.
+Workbooks are saved into a temp folder that is deleted afterwards,
+so the output_directory from config.py is never touched.
 """
-import json
-import os
 import re
 import sys
 import tempfile
@@ -149,13 +147,6 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory() as tmp_dir:
         tmp = Path(tmp_dir)
-        config_dir = tmp / ".config" / "maykr"
-        config_dir.mkdir(parents=True)
-        (config_dir / "config.json").write_text(json.dumps({
-            "output_directory": str(tmp / "out"),
-            "number_of_files_to_generate": 1,
-        }))
-        os.environ["HOME"] = str(tmp)
         sys.path.insert(0, str(ROOT / "src"))
 
         run_all_environments(tmp)

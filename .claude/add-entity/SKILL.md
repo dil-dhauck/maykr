@@ -27,7 +27,7 @@ Before starting, ask the user (if not already clear): the sheet name, the list o
 
 6. **`environments/variables_*.py`** - add any new value lists to **all four** environment files.
 
-7. **`config.py`** - if the row count should be configurable, add `self.number_of_<entities> = self.config.get("number_of_<entities>", self.ENTITIES_COUNT)`.
+7. **`config.py`** - add `self.number_of_<entities>: int = self.ENTITIES_COUNT` (all settings live in config.py, nothing is read from ~/.config).
 
 8. **`filler.py`**
    - import the new `*_COLUMNS` and the new type from `record_types`
