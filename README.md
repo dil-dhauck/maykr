@@ -25,7 +25,9 @@ cd maykr && pip install -e .
 All settings are in `src/maykr/config.py`, edit the values there:
 
 ```python
-self.output_directory: Path = Path("~/Documents/test_files").expanduser()
+ENTITIES_COUNT: int = 2                                # rows per sheet
+OUTPUT_DIRECTORY: str = "~/Documents/test_files/"      # where files are saved
+...
 self.number_of_files_to_generate: int = 5
 self.number_of_companies: int = self.ENTITIES_COUNT  # rows per sheet
 ...

@@ -8,10 +8,10 @@ class Config:
     """
 
     ENTITIES_COUNT: int = 2  # default number of rows per sheet
+    OUTPUT_DIRECTORY: str = "~/Documents/test_files/"  # where the files are saved, a "maykr" folder is created inside it
 
     def __init__(self) -> None:
-        # where the files are saved, a "maykr" folder is created inside it
-        self.output_directory: Path = Path("~/Documents/test_files").expanduser()
+        self.output_directory: Path = Path(self.OUTPUT_DIRECTORY).expanduser()
 
         self.number_of_files_to_generate: int = 5
 
