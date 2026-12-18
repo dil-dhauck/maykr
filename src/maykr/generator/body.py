@@ -1,11 +1,12 @@
 from datetime import date, timedelta
-import datetime
+import random
 from types import ModuleType
+from typing import Union
 
 from faker import Faker
 
 from maykr.environments import variables_deqa21
-from maykr.generator.record_types import Address, Appointment, Company, CorporateRelationship, Individual
+from maykr.generator.record_types import Address, Appointment, Company, CorporateRelationship, Individual, ShareClass
 from maykr.utils import Utils
 
 
@@ -136,3 +137,137 @@ class Body:
             "tracking_notes": self.utils.pick_random([self.fake.text(max_nb_chars=50), " "]),
         }
 
+    def share_class(self, company: Company) -> ShareClass:
+        # name, code and share type that belong together
+        name, code, share_type = random.choice([
+            ("Ordinary Shares", "ORD", "Common"),
+            ("Ordinary Shares", "ORD", "Ordinary"),
+            ("Preference Shares", "PREF", "Preferred"),
+            ("Preference Shares", "PREF", "Preference"),
+            ("Redeemable Preference Shares", "RPREF", "Preferred"),
+            ("Deferred Shares", "DEF", "Deferred"),
+            ("Class A Shares", "A", "Common"),
+            ("Class B Shares", "B", "Other"),
+        ])
+
+        # capital: par value (nominal value + authorised / issued shares)
+        # or no par value (authorised / issued capital), never both in one row
+        authorised_unlimited = self.utils.random_bool()
+        no_nominal_value = self.utils.random_bool()
+        nominal_value: Union[float, str] = " "
+        authorised_capital: Union[float, str] = " "
+        issued_capital: Union[float, str] = " "
+        authorised_shares: Union[int, str] = " "
+        issued_shares: Union[int, str] = " "
+        issued_shares_cash: Union[int, str] = " "
+        issued_shares_non_cash: Union[int, str] = " "
+        if no_nominal_value in ["Yes", "True"]:
+            authorised_capital = self.fake.pyfloat(min_value=100000, max_value=1000000, right_digits=2)
+            issued_capital = self.fake.pyfloat(min_value=1, max_value=100000, right_digits=2)
+        else:
+            nominal_value = random.choice([1.00, 0.50, 0.10, 0.01])
+            # unlimited -> no authorised number, otherwise issued <= authorised
+            if authorised_unlimited in ["Yes", "True"]:
+                number_of_issued = self.fake.random_int(min=1, max=100000)
+            else:
+                number_of_authorised = self.fake.random_int(min=1000, max=1000000)
+                number_of_issued = self.fake.random_int(min=1, max=number_of_authorised)
+                authorised_shares = number_of_authorised
+            issued_shares = number_of_issued
+            # cash + non-cash = issued, sometimes left empty
+            if random.choice([True, False]):
+                number_for_cash = self.fake.random_int(min=0, max=number_of_issued)
+                issued_shares_cash = number_for_cash
+                issued_shares_non_cash = number_of_issued - number_for_cash
+
+        # non-capital -> capital weighting 0
+        non_capital = self.utils.random_bool()
+        capital_weighting: Union[float, str] = self.utils.pick_random([1.0, 0.5, " "])
+        if non_capital in ["Yes", "True"]:
+            capital_weighting = 0.0
+
+        # non-voting -> votes per share and voting weighting 0
+        non_voting = self.utils.random_bool()
+        votes_per_share: Union[int, str] = self.utils.pick_random([1, 10, " "])
+        weighting: Union[float, str] = self.utils.pick_random([1.0, " "])
+        if non_voting in ["Yes", "True"]:
+            votes_per_share = 0
+            weighting = 0.0
+
+        # partly paid fields are only filled when the shares are partly paid
+        is_partly_paid = self.utils.random_bool()
+        partly_paid_nominal_value_due: Union[float, str] = " "
+        partly_paid_premium_due: Union[float, str] = " "
+        whole_premium = " "
+        call_made_date = " "
+        if is_partly_paid in ["Yes", "True"]:
+            partly_paid_nominal_value_due = random.choice([0.50, 0.25, 0.10])
+            partly_paid_premium_due = self.utils.pick_random([0.25, 0.10, " "])
+            whole_premium = self.utils.random_bool()
+            call_made_date = self.utils.random_date()
+
+        # notice date and meeting time are only used for resolutions passed at a meeting
+        resolution_form = self.utils.pick_random([
+            "Written form",
+            "Notice resolution minutes",
+            "Short notice resolution minutes",
+            " ",
+        ])
+        meeting_notice_date = " "
+        meeting_time = " "
+        if resolution_form in ["Notice resolution minutes", "Short notice resolution minutes"]:
+            meeting_notice_date = self.utils.random_date()
+            meeting_time = self.utils.pick_random(["10:00", "14:30", "09:15", " "])
+
+        return {
+            # main details
+            "company_id": company["company_id"], #mandatory, links the share class to its issuing company
+            "share_class_name": name, #mandatory
+            "share_class_code": self.utils.pick_random([code, " "]),
+            "share_type": self.utils.pick_random([share_type, " "]),
+            "currency_id": self.utils.pick_random([self.utils.pick_random(self.variables.CURRENCIES), " "]),
+            "event_date": self.utils.random_date(is_mandatory=True), #mandatory
+            "board_meeting_date": self.utils.random_date(),
+            # total shares
+            "authorised_shares": authorised_shares,
+            "authorised_unlimited": authorised_unlimited,
+            "issued_shares": issued_shares,
+            "issued_shares_cash": issued_shares_cash,
+            "issued_shares_non_cash": issued_shares_non_cash,
+            # capital
+            "nominal_value": nominal_value,
+            "no_nominal_value": no_nominal_value,
+            "authorised_capital": authorised_capital,
+            "issued_capital": issued_capital,
+            "non_capital": non_capital,
+            "capital_weighting": capital_weighting,
+            # voting
+            "non_voting": non_voting,
+            "votes_per_share": votes_per_share,
+            "weighting": weighting,
+            # partly paid
+            "is_partly_paid": is_partly_paid,
+            "partly_paid_nominal_value_due": partly_paid_nominal_value_due,
+            "partly_paid_premium_due": partly_paid_premium_due,
+            "whole_premium": whole_premium,
+            "call_made_date": call_made_date,
+            # rights and register
+            "rights_description": self.utils.pick_random([self.fake.text(max_nb_chars=200), " "]),
+            "show_shareholders_on_register": self.utils.random_bool(),
+            "apply_category_numbering": self.utils.random_bool(),
+            "share_class_reference_number": self.utils.pick_random([self.fake.random_int(min=1, max=20), " "]),
+            "share_event_label": self.utils.pick_random(["NEWCLASS", "NEW CLASS", "CREATE", " "]), # max 12 characters
+            # resolution
+            "resolution_form": resolution_form,
+            "meeting_notice_date": meeting_notice_date,
+            "meeting_date": self.utils.random_date(),
+            "meeting_time": meeting_time,
+            # notes
+            "notes": self.utils.pick_random([self.fake.text(max_nb_chars=50), " "]),
+            "show_notes_on_register": self.utils.random_bool(),
+            # tracking status
+            "tracking_status_id": self.utils.pick_random(self.variables.TRACKING_STATUSES), #mandatory
+            "tracking_assigned_to_id": self.utils.pick_random([self.utils.pick_random(self.variables.USER_NAMES), " "]),
+            "tracking_reminder_date": self.utils.random_date(),
+            "tracking_notes": self.utils.pick_random([self.fake.text(max_nb_chars=50), " "]),
+        }

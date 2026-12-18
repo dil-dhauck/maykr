@@ -789,3 +789,221 @@ TO_DATE_HEADERS = [
 ]
 
 
+# share classes
+ISSUING_COMPANY_HEADERS = [
+    "Company Code",
+    "Entity Code",
+    "Issuer Code",
+    "Company",
+    "Entity",
+    "Issuing Company",
+]
+
+SHARE_CLASS_NAME_HEADERS = [
+    "Share Class Name",
+    "Class Name",
+    "Security Name",
+    "Share Category",
+]
+
+SHARE_CLASS_CODE_HEADERS = [
+    "Share Class Code",
+    "Class Code",
+    "Category Code",
+    "Security Code",
+]
+
+SHARE_TYPE_HEADERS = [
+    "Share Type",
+    "Category Type",
+    "Share Type Code",
+    "Class Type",
+    "Type Code",
+]
+
+SHARE_CURRENCY_HEADERS = [
+    "Currency",
+    "Currency ID",
+    "Share Currency",
+    "Denomination Currency",
+]
+
+SHARE_CLASS_EVENT_DATE_HEADERS = [
+    "Created On",
+    "Creation Date",
+    "Class Creation Date",
+    "Effective Date",
+    "Issue Date",
+    "Event Date",
+]
+
+SHARE_CLASS_BOARD_MEETING_DATE_HEADERS = [
+    "Board Meeting",
+    "Board Date",
+    "Board Meeting Date",
+]
+
+AUTHORISED_SHARES_HEADERS = [
+    "Authorised Shares",
+    "Authorised Qty",
+    "Authorized Shares",
+    "Shares Authorised",
+]
+
+AUTHORISED_UNLIMITED_HEADERS = [
+    "Unlimited",
+    "Unlimited Authorised",
+    "Authorised Unlimited",
+    "No Authorised Limit",
+]
+
+ISSUED_SHARES_HEADERS = [
+    "Issued Shares",
+    "Shares Issued",
+    "Outstanding Shares",
+    "Shares in Issue",
+]
+
+ISSUED_SHARES_CASH_HEADERS = [
+    "Issued Shares - Cash",
+    "Issued for Cash",
+    "Cash Consideration",
+]
+
+ISSUED_SHARES_NON_CASH_HEADERS = [
+    "Issued Shares - Non-Cash",
+    "Issued Non-Cash",
+    "Non-Cash Consideration",
+]
+
+NOMINAL_VALUE_HEADERS = [
+    "Nominal Value",
+    "Par Value",
+    "Face Value",
+    "Nominal Per Share",
+]
+
+NO_NOMINAL_VALUE_HEADERS = [
+    "No Par Value",
+    "NPV",
+]
+
+AUTHORISED_CAPITAL_HEADERS = [
+    "Authorised Capital",
+]
+
+ISSUED_CAPITAL_HEADERS = [
+    "Issued Capital",
+]
+
+NON_CAPITAL_HEADERS = [
+    "Non-Capital",
+    "Exclude from Capital",
+    "Non-Capital Class?",
+]
+
+CAPITAL_WEIGHTING_HEADERS = [
+    "Capital Weighting",
+    "Capital %",
+    "Capital Ratio",
+]
+
+NON_VOTING_HEADERS = [
+    "Non-Voting",
+    "No Votes",
+    "Non-Voting Class?",
+]
+
+VOTES_PER_SHARE_HEADERS = [
+    "Votes Per Share",
+    "Voting Rights",
+    "Vote Count",
+]
+
+VOTING_WEIGHTING_HEADERS = [
+    "Voting Weighting",
+    "Weighting",
+]
+
+PARTLY_PAID_HEADERS = [
+    "Partly Paid",
+    "Part-Paid Class",
+    "Partly Paid Shares?",
+]
+
+NOMINAL_VALUE_DUE_HEADERS = [
+    "Nominal Paid TD",
+    "Nominal Paid to Date",
+    "Nominal Due",
+]
+
+PREMIUM_DUE_HEADERS = [
+    "Premium Paid TD",
+    "Premium Paid to Date",
+    "Premium Due",
+]
+
+WHOLE_PREMIUM_HEADERS = [
+    "Whole Premium Due",
+    "Premium Outstanding?",
+]
+
+CALL_MADE_DATE_HEADERS = [
+    "Call Date",
+    "Last Call Date",
+    "Call Made Date",
+]
+
+RIGHTS_DESCRIPTION_HEADERS = [
+    "Rights Description",
+    "Class Rights",
+    "Rights Text",
+    "Terms Summary",
+]
+
+SHOW_SHAREHOLDERS_ON_REGISTER_HEADERS = [
+    "Members on Register",
+    "Include on Register?",
+    "Show Holders?",
+]
+
+APPLY_CATEGORY_NUMBERING_HEADERS = [
+    "Category Numbering",
+    "Apply Category Numbering",
+]
+
+SHARE_CLASS_REFERENCE_NUMBER_HEADERS = [
+    "Class Reference",
+    "Class No",
+]
+
+SHARE_EVENT_LABEL_HEADERS = [
+    "Event Label",
+    "Share Event Label",
+]
+
+RESOLUTION_FORM_HEADERS = [
+    "Resolution Type",
+    "Resolution Form",
+]
+
+MEETING_NOTICE_DATE_HEADERS = [
+    "Notice Date",
+    "Meeting Notice Date",
+]
+
+MEETING_DATE_HEADERS = [
+    "Resolution Date",
+    "Meeting Date",
+]
+
+MEETING_TIME_HEADERS = [
+    "Meeting Time",
+]
+
+SHARE_CLASS_NOTES_HEADERS = [
+    "Class Notes",
+    "Comments",
+    "Internal Notes",
+    "Remarks",
+]

@@ -51,12 +51,13 @@ maykr deqa021 --individual --address
 maykr deqa021 --appointment
 ```
 
-Available flags: `--company`, `--address`, `--individual`, `--appointment`, `--corporate-relationship`.
+Available flags: `--company`, `--address`, `--individual`, `--appointment`, `--corporate-relationship`, `--share-class`.
 
 Some entities need others to exist. These are added automatically, with only their mandatory columns:
 
 - `--appointment` also makes Company Data and Individuals
 - `--corporate-relationship` also makes Company Data
+- `--share-class` also makes Company Data
 
 If you also pass the flag of the dependency (e.g. `--appointment --company`), that sheet gets all its columns.
 

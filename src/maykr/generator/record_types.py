@@ -139,8 +139,61 @@ class CorporateRelationship(TypedDict):
     tracking_notes: str
 
 
+class ShareClass(TypedDict):
+    # main details
+    company_id: str  # mandatory, issuing company
+    share_class_name: str  # mandatory
+    share_class_code: str
+    share_type: str
+    currency_id: str
+    event_date: str  # mandatory
+    board_meeting_date: str
+    # total shares
+    authorised_shares: Union[int, str]
+    authorised_unlimited: str
+    issued_shares: Union[int, str]
+    issued_shares_cash: Union[int, str]
+    issued_shares_non_cash: Union[int, str]
+    # capital
+    nominal_value: Union[float, str]
+    no_nominal_value: str
+    authorised_capital: Union[float, str]
+    issued_capital: Union[float, str]
+    non_capital: str
+    capital_weighting: Union[float, str]
+    # voting
+    non_voting: str
+    votes_per_share: Union[int, str]
+    weighting: Union[float, str]
+    # partly paid
+    is_partly_paid: str
+    partly_paid_nominal_value_due: Union[float, str]
+    partly_paid_premium_due: Union[float, str]
+    whole_premium: str
+    call_made_date: str
+    # rights and register
+    rights_description: str
+    show_shareholders_on_register: str
+    apply_category_numbering: str
+    share_class_reference_number: Union[int, str]
+    share_event_label: str
+    # resolution
+    resolution_form: str
+    meeting_notice_date: str
+    meeting_date: str
+    meeting_time: str
+    # notes
+    notes: str
+    show_notes_on_register: str
+    # tracking status
+    tracking_status_id: str  # mandatory
+    tracking_assigned_to_id: str
+    tracking_reminder_date: str
+    tracking_notes: str
+
+
 # any one of the records above
-Record = Union[Company, Address, Individual, Appointment, CorporateRelationship]
+Record = Union[Company, Address, Individual, Appointment, CorporateRelationship, ShareClass]
 
 
 # ----------------------------------------------------------------------

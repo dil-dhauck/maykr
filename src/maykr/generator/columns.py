@@ -117,6 +117,62 @@ CORPORATE_RELATIONSHIP_COLUMNS: Columns = {
 }
 
 
+# share classes have their own "Share Classes" sheet,
+# company_id links each share class to its issuing company
+SHARE_CLASS_COLUMNS: Columns = {
+    # main details
+    "A": "company_id",  # mandatory, issuing company
+    "B": "share_class_name",  # mandatory
+    "C": "share_class_code",
+    "D": "share_type",
+    "E": "currency_id",
+    "F": "event_date",  # mandatory
+    "G": "board_meeting_date",
+    # total shares
+    "H": "authorised_shares",
+    "I": "authorised_unlimited",
+    "J": "issued_shares",
+    "K": "issued_shares_cash",
+    "L": "issued_shares_non_cash",
+    # capital
+    "M": "nominal_value",
+    "N": "no_nominal_value",
+    "O": "authorised_capital",
+    "P": "issued_capital",
+    "Q": "non_capital",
+    "R": "capital_weighting",
+    # voting
+    "S": "non_voting",
+    "T": "votes_per_share",
+    "U": "weighting",
+    # partly paid
+    "V": "is_partly_paid",
+    "W": "partly_paid_nominal_value_due",
+    "X": "partly_paid_premium_due",
+    "Y": "whole_premium",
+    "Z": "call_made_date",
+    # rights and register
+    "AA": "rights_description",
+    "AB": "show_shareholders_on_register",
+    "AC": "apply_category_numbering",
+    "AD": "share_class_reference_number",
+    "AE": "share_event_label",
+    # resolution
+    "AF": "resolution_form",
+    "AG": "meeting_notice_date",
+    "AH": "meeting_date",
+    "AI": "meeting_time",
+    # notes
+    "AJ": "notes",
+    "AK": "show_notes_on_register",
+    # tracking status
+    "AL": "tracking_status_id",  # mandatory
+    "AM": "tracking_assigned_to_id",
+    "AN": "tracking_reminder_date",
+    "AO": "tracking_notes",
+}
+
+
 # ----------------------------------------------------------------------
 # mandatory-only column maps
 #

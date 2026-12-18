@@ -37,6 +37,9 @@ def create(
     corporate_relationship: bool = typer.Option(
         False, "--corporate-relationship", help="Corporate Relationships sheet (+ Company Data with mandatory columns)"
     ),
+    share_class: bool = typer.Option(
+        False, "--share-class", help="Share Classes sheet (+ Company Data with mandatory columns)"
+    ),
 ) -> None:
     """Generate files for an environment. Without any --<entity> flag every sheet is created."""
     entities = []
@@ -50,6 +53,8 @@ def create(
         entities.append("appointments")
     if corporate_relationship:
         entities.append("corporate_relationships")
+    if share_class:
+        entities.append("share_classes")
 
     MakeFile(VARIABLES[env], env.value).generate_files(entities)
 

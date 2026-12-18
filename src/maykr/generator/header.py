@@ -132,3 +132,57 @@ class Header:
             "tracking_reminder_date": (self.utils.pick_header(synonyms.REMINDER_DATE_HEADERS)),
             "tracking_notes": (self.utils.pick_header(synonyms.TRACKING_NOTES_HEADERS)),
                 }
+
+    def share_class(self) -> Headers:
+        return {
+            # main details
+            "company_id": (self.utils.pick_header(synonyms.ISSUING_COMPANY_HEADERS)),
+            "share_class_name": (self.utils.pick_header(synonyms.SHARE_CLASS_NAME_HEADERS)),
+            "share_class_code": (self.utils.pick_header(synonyms.SHARE_CLASS_CODE_HEADERS)),
+            "share_type": (self.utils.pick_header(synonyms.SHARE_TYPE_HEADERS)),
+            "currency_id": (self.utils.pick_header(synonyms.SHARE_CURRENCY_HEADERS)),
+            "event_date": (self.utils.pick_header(synonyms.SHARE_CLASS_EVENT_DATE_HEADERS)),
+            "board_meeting_date": (self.utils.pick_header(synonyms.SHARE_CLASS_BOARD_MEETING_DATE_HEADERS)),
+            # total shares
+            "authorised_shares": (self.utils.pick_header(synonyms.AUTHORISED_SHARES_HEADERS)),
+            "authorised_unlimited": (self.utils.pick_header(synonyms.AUTHORISED_UNLIMITED_HEADERS)),
+            "issued_shares": (self.utils.pick_header(synonyms.ISSUED_SHARES_HEADERS)),
+            "issued_shares_cash": (self.utils.pick_header(synonyms.ISSUED_SHARES_CASH_HEADERS)),
+            "issued_shares_non_cash": (self.utils.pick_header(synonyms.ISSUED_SHARES_NON_CASH_HEADERS)),
+            # capital
+            "nominal_value": (self.utils.pick_header(synonyms.NOMINAL_VALUE_HEADERS)),
+            "no_nominal_value": (self.utils.pick_header(synonyms.NO_NOMINAL_VALUE_HEADERS)),
+            "authorised_capital": (self.utils.pick_header(synonyms.AUTHORISED_CAPITAL_HEADERS)),
+            "issued_capital": (self.utils.pick_header(synonyms.ISSUED_CAPITAL_HEADERS)),
+            "non_capital": (self.utils.pick_header(synonyms.NON_CAPITAL_HEADERS)),
+            "capital_weighting": (self.utils.pick_header(synonyms.CAPITAL_WEIGHTING_HEADERS)),
+            # voting
+            "non_voting": (self.utils.pick_header(synonyms.NON_VOTING_HEADERS)),
+            "votes_per_share": (self.utils.pick_header(synonyms.VOTES_PER_SHARE_HEADERS)),
+            "weighting": (self.utils.pick_header(synonyms.VOTING_WEIGHTING_HEADERS)),
+            # partly paid
+            "is_partly_paid": (self.utils.pick_header(synonyms.PARTLY_PAID_HEADERS)),
+            "partly_paid_nominal_value_due": (self.utils.pick_header(synonyms.NOMINAL_VALUE_DUE_HEADERS)),
+            "partly_paid_premium_due": (self.utils.pick_header(synonyms.PREMIUM_DUE_HEADERS)),
+            "whole_premium": (self.utils.pick_header(synonyms.WHOLE_PREMIUM_HEADERS)),
+            "call_made_date": (self.utils.pick_header(synonyms.CALL_MADE_DATE_HEADERS)),
+            # rights and register
+            "rights_description": (self.utils.pick_header(synonyms.RIGHTS_DESCRIPTION_HEADERS)),
+            "show_shareholders_on_register": (self.utils.pick_header(synonyms.SHOW_SHAREHOLDERS_ON_REGISTER_HEADERS)),
+            "apply_category_numbering": (self.utils.pick_header(synonyms.APPLY_CATEGORY_NUMBERING_HEADERS)),
+            "share_class_reference_number": (self.utils.pick_header(synonyms.SHARE_CLASS_REFERENCE_NUMBER_HEADERS)),
+            "share_event_label": (self.utils.pick_header(synonyms.SHARE_EVENT_LABEL_HEADERS)),
+            # resolution
+            "resolution_form": (self.utils.pick_header(synonyms.RESOLUTION_FORM_HEADERS)),
+            "meeting_notice_date": (self.utils.pick_header(synonyms.MEETING_NOTICE_DATE_HEADERS)),
+            "meeting_date": (self.utils.pick_header(synonyms.MEETING_DATE_HEADERS)),
+            "meeting_time": (self.utils.pick_header(synonyms.MEETING_TIME_HEADERS)),
+            # notes
+            "notes": (self.utils.pick_header(synonyms.SHARE_CLASS_NOTES_HEADERS)),
+            "show_notes_on_register": (self.utils.pick_header(synonyms.SHOW_NOTES_ON_REGISTER_HEADERS)),
+            # tracking status
+            "tracking_status_id": (self.utils.pick_header(synonyms.TRACKING_STATUS_ID_HEADERS)),
+            "tracking_assigned_to_id": (self.utils.pick_header(synonyms.ASSIGNED_TO_HEADERS)),
+            "tracking_reminder_date": (self.utils.pick_header(synonyms.TRACKING_STATUS_REMINDER_DATE_HEADERS)),
+            "tracking_notes": (self.utils.pick_header(synonyms.TRACKING_NOTES_HEADERS)),
+            }

@@ -18,6 +18,7 @@ from maykr.generator.columns import (
     CORPORATE_RELATIONSHIP_COLUMNS,
     INDIVIDUAL_COLUMNS,
     INDIVIDUAL_MANDATORY_COLUMNS,
+    SHARE_CLASS_COLUMNS,
 )
 from maykr.generator.record_types import (
     Address,
@@ -26,6 +27,7 @@ from maykr.generator.record_types import (
     CorporateRelationship,
     Data,
     Individual,
+    ShareClass,
 )
 
 
@@ -36,6 +38,7 @@ ALL_ENTITIES: List[str] = [
     "individuals",
     "appointments",
     "corporate_relationships",
+    "share_classes",
 ]
 
 # which entities need other entities to exist first
@@ -43,6 +46,7 @@ ALL_ENTITIES: List[str] = [
 DEPENDENCIES: Dict[str, List[str]] = {
     "appointments": ["companies", "individuals"],
     "corporate_relationships": ["companies"],
+    "share_classes": ["companies"],
 }
 
 
@@ -105,6 +109,8 @@ class Filler:
             self.add_appointments()             # uses companies + individuals
         if "corporate_relationships" in needed:
             self.add_corporate_relationships()  # uses companies
+        if "share_classes" in needed:
+            self.add_share_classes()            # uses companies
 
     def add_companies(self, only_mandatory: bool = False) -> None:
         columns = COMPANY_COLUMNS
@@ -192,6 +198,23 @@ class Filler:
             sheet="Corporate Relationships",
             columns=CORPORATE_RELATIONSHIP_COLUMNS,
             headers=self.header.corporate_relationship(),
+            records=records,
+        )
+
+    def add_share_classes(self) -> None:
+        companies: List[Company] = self.utils.get_records(self.data, "companies")
+
+        # one share class per company row, the company is the issuing company
+        records: List[ShareClass] = []
+        for company in companies:
+            records.append(self.body.share_class(company))
+
+        self.utils.save(
+            self.data,
+            name="share_classes",
+            sheet="Share Classes",
+            columns=SHARE_CLASS_COLUMNS,
+            headers=self.header.share_class(),
             records=records,
         )
 

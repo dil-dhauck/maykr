@@ -61,6 +61,7 @@ def run_all_environments(tmp: Path) -> None:
         "individuals": record_types.Individual,
         "appointments": record_types.Appointment,
         "corporate_relationships": record_types.CorporateRelationship,
+        "share_classes": record_types.ShareClass,
     }
     checked_types = set()
 

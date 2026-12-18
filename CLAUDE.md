@@ -2,7 +2,7 @@
 
 CLI that generates randomized test Excel import files for the Quake team's AI assistant (Data Import QA). Headers are randomized from synonym lists so the AI has to map them; values come from Faker plus per-environment lists.
 
-Run: `maykr <env> [--company] [--address] [--individual] [--appointment] [--corporate-relationship]` (envs in `main.py` `Env`: derg011, deqa021, awsreg, awsqa). No flag = every sheet.
+Run: `maykr <env> [--company] [--address] [--individual] [--appointment] [--corporate-relationship] [--share-class]` (envs in `main.py` `Env`: derg011, deqa021, awsreg, awsqa). No flag = every sheet.
 Config: only `src/maykr/config.py` (`output_directory`, `number_of_files_to_generate`, `number_of_companies`, `number_of_addresses`, `number_of_individuals`, `number_of_corporate_relationships`). Nothing is read from `~/.config`. Files go to `<output_directory>/maykr/<env>_<random>.xlsx`.
 
 ## How it fits together
@@ -16,7 +16,7 @@ filler.py          ALL_ENTITIES, DEPENDENCIES
                    fill_all_sheets(entities) -> create_all_data(entities) -> write_all_data()
                    one add_<entity>() per entity, each saved in self.data under a name
 generator/record_types.py  TypedDicts Company, Address, Individual, Appointment,
-                       CorporateRelationship (+ Columns, Headers, Record, EntityData, Data)
+                       CorporateRelationship, ShareClass (+ Columns, Headers, Record, EntityData, Data)
 generator/body.py      one method per entity -> plain dict typed as e.g. Company
 generator/header.py    one method per entity -> {field: random header from synonyms}
 generator/columns.py   *_COLUMNS: {"A": field, ...} per entity,
@@ -28,9 +28,9 @@ utils.py           helpers: pick_random, number, random_date, random_bool,
                    add_dependencies, remove_unused_sheets
 ```
 
-Entities and sheets: companies -> "Company Data", addresses -> "New Addresses", individuals -> "Individuals", appointments -> "Appointments" (company + random individual), corporate_relationships -> "Corporate Relationships" (two different companies). Sheets not in the template are created at write time; template sheets that got no data are removed.
+Entities and sheets: companies -> "Company Data", addresses -> "New Addresses", individuals -> "Individuals", appointments -> "Appointments" (company + random individual), corporate_relationships -> "Corporate Relationships" (two different companies), share_classes -> "Share Classes" (one per company, the issuing company). Sheets not in the template are created at write time; template sheets that got no data are removed.
 
-Selecting entities: only the chosen entities are created. Their dependencies (`DEPENDENCIES` in filler.py: appointments -> companies + individuals, corporate_relationships -> companies) are added automatically with only their `*_MANDATORY_COLUMNS` (link field like `company_id` / `entity_reference` included). If the user also chose the dependency itself, it gets all columns.
+Selecting entities: only the chosen entities are created. Their dependencies (`DEPENDENCIES` in filler.py: appointments -> companies + individuals, corporate_relationships -> companies, share_classes -> companies) are added automatically with only their `*_MANDATORY_COLUMNS` (link field like `company_id` / `entity_reference` included). If the user also chose the dependency itself, it gets all columns.
 
 Dependent entities read earlier ones with `self.utils.get_records(self.data, "companies")`, so order in `create_all_data()` matters.
 

@@ -227,3 +227,9 @@ PRIORITY = [
     "Medium",
     "Low"
 ]
+
+CURRENCIES = [ #share class currency, matched by code
+    "GBP",
+    "EUR",
+    "USD",
+]
